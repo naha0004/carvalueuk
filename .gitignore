@@ -1,0 +1,7 @@
+node_modules/
+.next/
+__pycache__/
+*.pyc
+backend/venv/
+backend/*.joblib
+backend/*.csv

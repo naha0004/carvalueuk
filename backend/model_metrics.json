@@ -1,0 +1,23 @@
+{
+  "test_mae": 1983.08,
+  "test_rmse": 3347.5,
+  "test_r2": 0.8352,
+  "cv_r2_mean": 0.8364,
+  "cv_r2_std": 0.0074,
+  "cv_mae_mean": 1968.47,
+  "feature_importances": {
+    "year": 0.4818,
+    "make": 0.2534,
+    "fuel_type": 0.0492,
+    "engine_size": 0.0429,
+    "mileage": 0.0409,
+    "transmission": 0.0367,
+    "service_history": 0.0282,
+    "body_type": 0.0259,
+    "previous_owners": 0.0214,
+    "mot_months": 0.0196
+  },
+  "n_train": 10903,
+  "n_test": 2726,
+  "n_total_after_cleaning": 13629
+}

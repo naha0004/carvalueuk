@@ -1,0 +1,153 @@
+/*
+ * CarValue UK - Global Styles
+ * 
+ * Color scheme based on W3Schools design patterns:
+ * - Primary green: #2563EB (from https://www.w3schools.com/w3css/w3css_color_themes.asp)
+ * - Dark background: #282A35 (from https://www.w3schools.com/w3css/w3css_colors.asp)
+ * - Light gray cards: #f1f1f1 (from https://www.w3schools.com/w3css/w3css_cards.asp)
+ * - Border color: #d4d4d4 (from https://www.w3schools.com/howto/howto_css_responsive_form.asp)
+ *
+ * Layout uses W3.CSS framework (loaded via CDN in layout.tsx):
+ * https://www.w3schools.com/w3css/default.asp
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --card: #f1f1f1;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #2563EB;
+  --primary-foreground: #ffffff;
+  --secondary: #E7E9EB;
+  --secondary-foreground: #1a1a1a;
+  --muted: #E7E9EB;
+  --muted-foreground: #616161;
+  --accent: #2563EB;
+  --accent-foreground: #ffffff;
+  --destructive: #d9534f;
+  --destructive-foreground: #ffffff;
+  --border: #d4d4d4;
+  --input: #E7E9EB;
+  --ring: #2563EB;
+  --chart-1: #2563EB;
+  --chart-2: #2196F3;
+  --chart-3: #FFC107;
+  --chart-4: #9C27B0;
+  --chart-5: #FF5722;
+  --radius: 0.375rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-primary: #282A35;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #E7E9EB;
+  --sidebar-accent-foreground: #1a1a1a;
+  --sidebar-border: #d4d4d4;
+  --sidebar-ring: #2563EB;
+  --success: #2563EB;
+  --success-foreground: #ffffff;
+  --warning: #FFC107;
+  --warning-foreground: #1a1a1a;
+}
+
+.dark {
+  --background: #282A35;
+  --foreground: #f1f1f1;
+  --card: #333645;
+  --card-foreground: #f1f1f1;
+  --popover: #333645;
+  --popover-foreground: #f1f1f1;
+  --primary: #2563EB;
+  --primary-foreground: #ffffff;
+  --secondary: #3b3d4a;
+  --secondary-foreground: #f1f1f1;
+  --muted: #3b3d4a;
+  --muted-foreground: #a0a0a0;
+  --accent: #2563EB;
+  --accent-foreground: #ffffff;
+  --destructive: #d9534f;
+  --destructive-foreground: #f1f1f1;
+  --border: #4a4c5a;
+  --input: #3b3d4a;
+  --ring: #2563EB;
+  --chart-1: #2563EB;
+  --chart-2: #64B5F6;
+  --chart-3: #FFD54F;
+  --chart-4: #CE93D8;
+  --chart-5: #FF8A65;
+  --sidebar: #282A35;
+  --sidebar-foreground: #f1f1f1;
+  --sidebar-primary: #2563EB;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #3b3d4a;
+  --sidebar-accent-foreground: #f1f1f1;
+  --sidebar-border: #4a4c5a;
+  --sidebar-ring: #2563EB;
+  --success: #2563EB;
+  --success-foreground: #ffffff;
+  --warning: #FFD54F;
+  --warning-foreground: #1a1a1a;
+}
+
+@theme inline {
+  --font-sans: "Source Sans 3", "Verdana", system-ui, sans-serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}

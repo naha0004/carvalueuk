@@ -1,0 +1,290 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>BSc Project Report Draft</title>
+<style>
+body { font-family: Arial, Calibri, sans-serif; line-height: 1.5; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #999; padding: 6px 8px; vertical-align: top; }
+th { background: #f2f2f2; }
+code { font-family: Menlo, Consolas, monospace; font-size: 0.95em; }
+pre { background: #f6f8fa; padding: 10px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>CarValue UK – Used Car Price Valuator</h1>
+<h2>BSc Project Report (Draft)</h2>
+<p><strong>By:</strong> &lt;Your Name&gt;</p>
+<p><strong>Submitted to:</strong> The University of Roehampton <strong>In partial fulfilment of the requirements for the degree of:</strong> BSc &lt;Your Programme&gt;</p>
+<p><strong>Date:</strong> 20 January 2026</p>
+<hr />
+<h2>Declaration</h2>
+<p>I hereby certify that this report constitutes my own work, that where the language of others is used, quotation marks so indicate, and that appropriate credit is given where I have used the language, ideas, expressions, or writings of others.</p>
+<p>I declare that this report describes the original work that has not been previously presented for the award of any other degree of any other institution.</p>
+<p><strong>Signed:</strong> &lt;Type name / add signature&gt; <strong>Date:</strong> 20 January 2026</p>
+<hr />
+<h2>Acknowledgements</h2>
+<p>&lt;Optional: thank supervisor, peers, testers, etc.&gt;</p>
+<hr />
+<h2>Abstract (≤ 300 words)</h2>
+<p>This project develops a web-based tool, CarValue UK, intended to support buyers in estimating the market value of a used car in the UK and making an informed purchase decision. The problem addressed is that used-car listing prices vary widely and are influenced by many factors (age, mileage, fuel type, condition, and maintenance history), making it difficult for buyers to assess whether a listing represents fair value.</p>
+<p>A proof-of-concept Next.js (React) frontend has been implemented that captures vehicle details via a structured form and produces an estimated valuation with an indicative range. In addition to the valuation, the tool presents decision-support outputs including a deal score, red-flag detection, hidden running-cost estimation, depreciation forecasting, negotiation tips, and an exportable plain-text valuation report. A comparison feature allows users to save up to three vehicles and compare estimated values, asking price differences, and deal scores, persisted locally in the browser.</p>
+<p>The current proof of concept uses deterministic, rules-based valuation logic to validate the user workflow and interpretability of outputs prior to integration with a production pricing model or external valuation API. A VRN “Quick Fill” workflow is included to demonstrate intended integration with UK MOT/vehicle data; the data is mocked at this stage to support prototyping without external dependencies.</p>
+<p>&lt;After evaluation is completed: summarise methods, findings, and limitations.&gt;</p>
+<hr />
+<h2>Table of Contents</h2>
+<ol>
+<li>Introduction</li>
+</ol>
+<ul>
+<li>Problem Statement / Research Question</li>
+<li>Aims</li>
+<li>Objectives</li>
+</ul>
+<ol>
+<li>Background and Context</li>
+</ol>
+<ul>
+<li>Background</li>
+<li>Summary of relevant published work (Literature review)</li>
+<li>Competitor Analysis / Related work</li>
+</ul>
+<ol>
+<li>Tools and Methods</li>
+</ol>
+<ul>
+<li>Rationale for technical tools selected</li>
+<li>Rationale for research methods used</li>
+<li>Project management and product lifecycle</li>
+<li>Legal, ethical and professional issues</li>
+<li>Risk register</li>
+</ul>
+<ol>
+<li>Requirements / Specifications</li>
+<li>Solution design</li>
+<li>Solution implementation</li>
+<li>Solution testing / evaluation</li>
+<li>Discussion</li>
+<li>Conclusion</li>
+</ol>
+<ul>
+<li>Summary</li>
+<li>Recommendations for further work</li>
+<li>Reflection (first person)</li>
+</ul>
+<ol>
+<li>References (IEEE)</li>
+<li>Appendices</li>
+</ol>
+<hr />
+<h2>List of Figures</h2>
+<ul>
+<li>Figure 1: High-level component architecture (to be added)</li>
+<li>Figure 2: User journey / flow (to be added)</li>
+</ul>
+<h2>List of Tables</h2>
+<ul>
+<li>Table 1: Competitor comparison matrix (to be added)</li>
+<li>Table 2: Risk register (included below)</li>
+<li>Table 3: Requirements/user stories traceability (included below)</li>
+</ul>
+<hr />
+<h1>1. Introduction</h1>
+<h2>Initial Project Motivation and Context</h2>
+<p>It was observed that UK used-car buyers face uncertainty when evaluating listings because similar vehicles can be advertised at significantly different prices. The valuation task is further complicated by incomplete information in listings and the presence of potential risk indicators (e.g., short MOT remaining, missing service history, unusually low prices). The project aims to produce a user-facing tool that not only estimates a vehicle’s market value but also surfaces interpretable decision-support information to reduce purchase risk.</p>
+<h2>Problem Statement and/or Research Question</h2>
+<p><strong>Problem statement:</strong> Used-car buyers need a practical way to estimate fair market value and identify potential risks using limited listing information.</p>
+<p><strong>Research question (draft):</strong> To what extent can a web-based valuation tool provide usable and trustworthy decision support for UK used-car buyers using a constrained set of inputs available to typical consumers?</p>
+<h2>Aims (broad outcomes)</h2>
+<ol>
+<li>To design and implement a usable web interface for collecting vehicle details and presenting a market-value estimate.</li>
+<li>To provide interpretability features that help users understand the estimate and identify potential purchase risks.</li>
+<li>To define an evaluation approach that assesses usability and decision-support effectiveness for representative users.</li>
+</ol>
+<h2>Objectives (tangible steps)</h2>
+<ol>
+<li>Implement a Next.js frontend with a valuation workflow (input → compute → results).</li>
+<li>Implement a proof-of-concept valuation estimator and price-range display.</li>
+<li>Implement decision-support modules: deal score, red flags, hidden costs, depreciation forecast, negotiation tips.</li>
+<li>Implement a comparison feature supporting up to three saved vehicles with local persistence.</li>
+<li>Define and execute an evaluation plan (usability + technical behaviour checks).</li>
+</ol>
+<hr />
+<h1>2. Background and Context</h1>
+<h2>Background</h2>
+<p>In the UK, used-car transactions are high-stakes consumer purchases, and buyers often rely on incomplete listing details and their own prior knowledge to judge whether a car is appropriately priced. A tool that combines estimated valuation with transparent heuristics (e.g., how mileage and age influence value) and practical guidance (e.g., negotiation leverage and running costs) may support better decision-making.</p>
+<p>This section should be supported with references describing used-car pricing factors, information asymmetry in second-hand markets, and user trust/interpretability considerations in decision-support systems. <strong>Citations are intentionally left as placeholders until the researcher selects legitimate sources.</strong></p>
+<h2>Summary of relevant published work (Literature review) (draft scaffold)</h2>
+<p>This draft report includes a scaffold rather than a full literature review.</p>
+<p>The literature review should cover at least the following themes, each supported by credible sources:</p>
+<ol>
+<li><strong>Used-car valuation factors and pricing models:</strong> vehicle age, mileage, brand effects, fuel type, and condition proxies. (Add 5–10 sources)</li>
+<li><strong>Decision support and interpretability:</strong> how explanations, confidence ranges, and warnings affect trust and decision quality. (Add 5–8 sources)</li>
+<li><strong>Data quality and bias:</strong> missing data, measurement error (e.g., odometer issues), and implications for fairness and robustness. (Add 3–6 sources)</li>
+<li><strong>Human-centred evaluation methods:</strong> usability testing, think-aloud, SUS, and mixed-method evaluation for consumer tools. (Add 3–6 sources)</li>
+</ol>
+<p>A summary table may be included to compare approaches (e.g., rules-based vs ML models; interpretability techniques; evaluation metrics), highlighting benefits and limitations and explicitly connecting findings to design decisions in Sections 3–6.</p>
+<h2>Competitor Analysis / Related work (draft)</h2>
+<p>Competitor/related systems typically include price guides, listing platforms, and dealer buy/valuation services. The analysis should focus on comparable user tasks: input requirements, clarity of outputs, interpretability, and decision support.</p>
+<p><strong>Table 1 (draft structure): competitor comparison matrix</strong></p>
+<table>
+<thead><tr><th>System</th><th>Inputs required</th><th>Output type</th><th>Interpretability</th><th>Comparison features</th><th>Notes/limitations</th></tr></thead>
+<tbody>
+<tr><td>&lt;Competitor A&gt;</td><td>&lt;…&gt;</td><td>&lt;…&gt;</td><td>&lt;…&gt;</td><td>&lt;…&gt;</td><td>&lt;…&gt;</td></tr>
+<tr><td>&lt;Competitor B&gt;</td><td>&lt;…&gt;</td><td>&lt;…&gt;</td><td>&lt;…&gt;</td><td>&lt;…&gt;</td><td>&lt;…&gt;</td></tr>
+<tr><td>CarValue UK (this project)</td><td>Make/year/fuel/transmission (+ optional VRN)</td><td>Estimate + range + deal score + red flags + costs</td><td>Heuristic explanations and derived indicators</td><td>Save up to 3 cars</td><td>POC uses deterministic estimator</td></tr>
+</tbody></table>
+<hr />
+<h1>3. Tools and Methods</h1>
+<h2>Rationale for the technical tools selected</h2>
+<p>The artefact is implemented as a Next.js (React) web application.</p>
+<ul>
+<li><strong>Next.js / React:</strong> selected to support component-based UI development, rapid iteration, and a clear separation of concerns between form capture, computation, and presentation.</li>
+<li><strong>UI component library (Radix-based components):</strong> selected to improve consistency and accessibility affordances while reducing development time for common UI elements.</li>
+</ul>
+<p>Alternatives (to be expanded):</p>
+<ul>
+<li>A multi-page server-rendered approach was not selected for the proof of concept because the primary focus is rapid prototyping of the end-to-end workflow and user evaluation.</li>
+</ul>
+<h2>Rationale for the research methods used</h2>
+<p>A user-centred evaluation method is planned because the success criteria include usability and interpretability, not only numeric valuation accuracy.</p>
+<ul>
+<li><strong>Think-aloud usability testing</strong> is suitable for identifying friction points and misinterpretations in decision-support outputs (e.g., deal score and red flags).</li>
+<li><strong>Short post-task questionnaire (e.g., SUS + trust/usefulness items)</strong> provides quantifiable usability feedback.</li>
+</ul>
+<p>The planned methodology aligns with the project objective of validating whether the interface supports user decision-making.</p>
+<h2>Project management and Product lifecycle</h2>
+<p>&lt;To be completed with the actual management tool used.&gt;</p>
+<p>The project should be managed using an appropriate tool (e.g., GitHub Projects, Trello, Jira) with regular updates. The lifecycle should follow an iterative approach (e.g., agile sprints) where a working vertical slice is implemented early and improved based on feedback.</p>
+<h2>Legal, ethical and Professional issues</h2>
+<p>The following considerations were identified:</p>
+<ul>
+<li><strong>Privacy:</strong> If VRNs are processed via an external API, they should be treated as personal data in context. In the current proof of concept, VRN lookup is mocked and no data is sent to a backend.</li>
+<li><strong>Consumer harm risk:</strong> Valuations can influence financial decisions; outputs must be framed as guidance and include limitations and disclaimers.</li>
+<li><strong>Transparency:</strong> Interpretability features (ranges, red flags, and cost breakdowns) reduce the risk of misleading users with a single number.</li>
+</ul>
+<p>Ethical clearance process:</p>
+<ul>
+<li>&lt;Insert ethics approval / form reference and describe process.&gt;</li>
+</ul>
+<h2>Risk register</h2>
+<p><strong>Table 2: Risk register (draft, to be updated during project)</strong></p>
+<table>
+<thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th><th>Contingency</th></tr></thead>
+<tbody>
+<tr><td>Rules-based estimator produces inaccurate prices</td><td>Medium</td><td>High</td><td>Present range + disclaimers; validate behaviour; plan model/API integration</td><td>Restrict claims; focus evaluation on usability</td></tr>
+<tr><td>External MOT API integration fails (keys/outages)</td><td>Medium</td><td>Medium</td><td>Manual entry fallback; progressive enhancement</td><td>Disable feature; keep workflow usable</td></tr>
+<tr><td>Users over-trust results</td><td>Medium</td><td>High</td><td>Clear guidance text; avoid absolute language; red flags + costs</td><td>Add stronger disclaimers; revise UI wording</td></tr>
+<tr><td>Project scope expands beyond time available</td><td>Medium</td><td>High</td><td>Prioritise core workflow + evaluation; freeze features before testing</td><td>De-scope non-essential outputs</td></tr>
+<tr><td>Data privacy concerns with VRN storage</td><td>Low–Medium</td><td>Medium</td><td>Avoid storing VRN by default; minimise retention</td><td>Remove VRN persistence entirely</td></tr>
+</tbody></table>
+<hr />
+<h1>4. Requirements / Specifications</h1>
+<h2>Persona (draft)</h2>
+<p><strong>Persona 1: Budget-conscious buyer</strong></p>
+<ul>
+<li>Background: purchases a used car every 5–8 years; moderate digital literacy.</li>
+<li>Goal: determine if a listing is a fair price and avoid high-risk vehicles.</li>
+<li>Pain points: limited knowledge of pricing; overwhelmed by conflicting prices; fear of hidden costs.</li>
+</ul>
+<h2>User stories</h2>
+<p><strong>Table 3: User stories and traceability</strong></p>
+<table>
+<thead><tr><th>ID</th><th>User story</th><th>Acceptance criteria</th><th>Implemented in artefact</th></tr></thead>
+<tbody>
+<tr><td>US1</td><td>As a buyer, the user wants to enter basic vehicle details and receive a valuation estimate.</td><td>Required fields validated; estimate displayed</td><td>Yes (valuation workflow)</td></tr>
+<tr><td>US2</td><td>As a buyer, the user wants to use a VRN to reduce manual entry.</td><td>VRN input; fields auto-filled where available</td><td>Yes (mocked Quick Fill)</td></tr>
+<tr><td>US3</td><td>As a buyer, the user wants to understand if the asking price is fair.</td><td>Difference shown; verdict indicators shown</td><td>Yes (price comparison + verdict)</td></tr>
+<tr><td>US4</td><td>As a buyer, the user wants warnings for suspicious listings.</td><td>Red flags displayed when triggered</td><td>Yes (red-flag detector)</td></tr>
+<tr><td>US5</td><td>As a buyer, the user wants to compare multiple cars.</td><td>Save up to 3; comparison table</td><td>Yes (localStorage + comparison view)</td></tr>
+<tr><td>US6</td><td>As a buyer, the user wants to export results for later.</td><td>Downloadable report generated</td><td>Yes (text export)</td></tr>
+</tbody></table>
+<h2>User journey (draft)</h2>
+<ol>
+<li>User navigates to the valuation section.</li>
+<li>User enters VRN (optional) or manually enters vehicle details.</li>
+<li>User submits details; tool computes estimate.</li>
+<li>Tool displays valuation and decision-support outputs.</li>
+<li>User optionally saves the vehicle and compares with others.</li>
+<li>User optionally exports a valuation report.</li>
+</ol>
+<hr />
+<h1>5. Solution design</h1>
+<h2>High-level design</h2>
+<p>The solution is designed as a single-page flow composed of independent React components:</p>
+<ul>
+<li><strong>Landing/hero sections</strong>: provide context and entry into the valuator.</li>
+<li><strong>Valuation form</strong>: captures inputs, runs proof-of-concept computation, handles save/compare, and controls when results are shown.</li>
+<li><strong>Results view</strong>: renders valuation, interpretability modules, and export.</li>
+<li><strong>Comparison view</strong>: renders a table comparing saved cars.</li>
+</ul>
+<p>Data flow follows a simple pattern: form state → derived calculations → presentation. Local persistence is used for saved comparisons.</p>
+<p>A component diagram and user flow should be included as figures (to be added).</p>
+<hr />
+<h1>6. Solution implementation (based on the current code)</h1>
+<h2>Frontend structure</h2>
+<p>The main page composes the key sections of the application into a single user journey. The valuation workflow is implemented in a client-side form component.</p>
+<h2>Implemented features (evidence)</h2>
+<p>The proof-of-concept currently implements:</p>
+<ol>
+<li><strong>Vehicle input form:</strong> make/model/year/mileage/fuel/transmission and additional attributes.</li>
+<li><strong>Mock VRN/MOT workflow:</strong> demonstrates intended integration and auto-fill.</li>
+<li><strong>Deterministic valuation estimator:</strong> combines make baselines with age/mileage and other adjustments.</li>
+<li><strong>Result interpretation modules:</strong> deal score, red flags, hidden costs, depreciation, negotiation tips.</li>
+<li><strong>Export:</strong> generates a downloadable plain-text report.</li>
+<li><strong>Comparison:</strong> save up to three cars with <code>localStorage</code> persistence.</li>
+</ol>
+<h2>Noted implementation limitation</h2>
+<p>The export function is labelled “PDF export” in the UI but currently generates a <code>.txt</code> report. This is acceptable for proof-of-concept evidence but should be corrected or described accurately in the final submission.</p>
+<hr />
+<h1>7. Solution testing / evaluation</h1>
+<p>This draft includes an evaluation plan aligned to the implemented features.</p>
+<h2>Usability evaluation (planned)</h2>
+<ul>
+<li>Method: moderated think-aloud sessions.</li>
+<li>Tasks: manual valuation, VRN quick fill, interpret red flags, compare vehicles, export report.</li>
+<li>Metrics: task success rate, time-on-task, observed errors, SUS score, perceived trust/usefulness.</li>
+</ul>
+<h2>Technical behaviour checks (planned)</h2>
+<p>The estimator will be tested for expected monotonic behaviour (e.g., higher mileage should not increase value when other variables are held constant) and stability across versions.</p>
+<p>&lt;Insert results once testing is performed.&gt;</p>
+<hr />
+<h1>8. Discussion</h1>
+<p>The proof-of-concept demonstrates an end-to-end decision-support workflow that goes beyond a single numeric valuation by presenting interpretability aids and practical guidance. The deterministic estimator supports rapid iteration of UX and feature usefulness; however, the approach is limited in accuracy and should not be presented as a production-grade valuation model without validation.</p>
+<p>Following evaluation, the discussion should compare observed findings (e.g., usability issues, trust signals, misinterpretations) against similar studies or design guidance identified in the literature review.</p>
+<hr />
+<h1>9. Conclusion</h1>
+<h2>Summary</h2>
+<p>A functioning web-based used-car valuation proof-of-concept has been implemented using Next.js (React). The artefact supports manual entry and an optional VRN-based quick-fill workflow, produces an estimated valuation and range, and provides decision-support outputs including deal scoring, red-flag detection, hidden-cost estimation, depreciation forecasting, negotiation tips, export, and comparison features.</p>
+<h2>Recommendations for further work</h2>
+<ol>
+<li>Replace the rules-based estimator with a validated pricing model or API integration.</li>
+<li>Implement real MOT/vehicle data integration and robust error handling.</li>
+<li>Conduct and report formal usability evaluation with representative users.</li>
+<li>Add stronger calibration/uncertainty measures and explain confidence meaningfully.</li>
+<li>Improve accessibility and add automated tests for key calculations.</li>
+</ol>
+<h2>Reflection (first person)</h2>
+<p>&lt;Write in first person. Suggested prompts: what was learned, what changed, what would be done differently, and how supervision feedback shaped decisions.&gt;</p>
+<hr />
+<h1>10. References (IEEE)</h1>
+<p>This draft intentionally does not include AI-generated references. The final report should include only sources that were genuinely read and used.</p>
+<p>[1] &lt;Add legitimate source here&gt;</p>
+<hr />
+<h1>11. Appendices</h1>
+<h2>Appendix A: How to run the artefact</h2>
+<p>From the project root:</p>
+<ol>
+<li>Install dependencies: <code>pnpm install</code></li>
+<li>Run development server: <code>pnpm dev</code></li>
+<li>Build: <code>pnpm build</code></li>
+<li>Start production server: <code>pnpm start</code></li>
+</ol>
+<h2>Appendix B: Evidence of project management</h2>
+<p>&lt;Insert screenshots/exports from GitHub Projects/Trello/Jira showing regular updates.&gt;</p>
+<h2>Appendix C: Ethics form</h2>
+<p>&lt;Insert ethics form and approval details.&gt;</p>
+<h2>Appendix D: Risk register</h2>
+<p>&lt;Insert final risk register (can reuse Table 2 and add dates/owners).&gt;</p>
+</body></html>
