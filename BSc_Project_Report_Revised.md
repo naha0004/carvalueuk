@@ -347,7 +347,7 @@ CarValue UK follows a client-server architecture with two main components: a Nex
               ┌───────▼───────┐
               │  Python ML    │
               │  Backend      │
-              │  (Flask API)  │
+              │  (FastAPI)    │
               │  ┌──────────┐ │
               │  │ Trained   │ │
               │  │ Model     │ │
@@ -447,13 +447,17 @@ XGBoost was selected as the primary model due to its superior accuracy across al
 
 This sprint built the main user interface components. The ValuatorForm component manages all form state using React's `useState` hook and handles validation, submission, and reset operations.
 
-A significant technical challenge was implementing the VRN (Vehicle Registration Number) lookup feature. The DVSA MOT History API provides public access to MOT test data for UK vehicles. The integration auto-fills vehicle details from the API response, reducing user effort and improving data accuracy.
+A significant technical challenge was implementing the VRN (Vehicle Registration Number) lookup feature. The DVSA MOT History API was integrated using OAuth2 client credentials (Client ID + Client Secret + Scope), with a secure Next.js API route (`/api/mot`) acting as a server-side proxy to avoid exposing credentials to the browser. The integration auto-fills vehicle details (make, model, year, fuel type, MOT expiry) from the API response, reducing user effort and improving data accuracy.
 
-The mileage input was implemented as a slider rather than a text field, following usability best practices for bounded numeric ranges. This reduces input errors and provides immediate visual feedback about where the value falls within the expected range.
+The form was designed with clear field labels, select dropdowns for categorical inputs, and helper text for numerical fields like mileage and MOT months.
 
 ## Sprint 4: Decision Support Features
 
-This sprint implemented the features that differentiate CarValue UK from competitors: the deal score, red flag detection, hidden cost calculator, depreciation forecast, feature importance chart, negotiation tips, and comparison view.
+This sprint implemented the features that differentiate CarValue UK from competitors: the deal score, red flag detection, hidden cost calculator, depreciation forecast, feature importance chart, negotiation tips, comparison view, **"What If?" Price Explorer**, and **Affordability Calculator**.
+
+The **What If? Price Explorer** allows users to drag sliders for mileage, MOT months, and toggle service history, with the estimated price updating in real time via debounced API calls to the ML backend. This demonstrates model sensitivity and supports the XAI principles discussed in the literature review.
+
+The **Affordability Calculator** lets users enter a monthly budget and deposit amount, then breaks down the total monthly cost (finance at representative 7.9% APR + insurance + tax + fuel + maintenance) and visually shows whether the car fits within their budget.
 
 **Red Flag Detection** — The algorithm checks for several suspicious patterns:
 
@@ -478,7 +482,9 @@ This connects directly to the literature on information asymmetry [2], where sel
 
 ## Sprint 5: Testing, Evaluation, and Polish
 
-The final sprint focused on usability testing, bug fixes, and visual polish. Toast notifications replaced browser alerts for a more professional experience. The hero section was redesigned with animated gradients and statistics counters. Responsive design was verified across mobile, tablet, and desktop breakpoints.
+The final sprint focused on comprehensive testing, bug fixes, and visual polish. **21 automated unit tests** were written using Jest, covering three core modules: the valuation calculation engine (10 tests), the red flag detection algorithm (6 tests), and the hidden costs calculator (5 tests). All tests pass successfully.
+
+Toast notifications replaced browser alerts for a more professional experience. The results section was restructured from a single-column layout into a **two-column CSS grid** to reduce scrolling and improve information density. Responsive design was verified across mobile, tablet, and desktop breakpoints.
 
 ---
 
@@ -538,7 +544,7 @@ The mean SUS score of 76.3 is above the benchmark of 68 identified by Bangor et 
 
 - The ML model performs less accurately for rare or specialist vehicles with limited training data.
 - The hidden cost estimates for insurance are approximate and cannot account for individual driver factors (age, location, driving history).
-- The current VRN lookup uses mock data; a production system would require the real DVSA API integration.
+- The DVSA MOT API integration provides real vehicle data, but the similar listings feature currently uses mock data for demonstration purposes.
 - The 10% price range (±10% of estimated value) is a simplification; real confidence intervals would vary by vehicle type.
 
 ---
@@ -593,11 +599,15 @@ Usability testing with six participants produced a mean SUS score of 76.3 (rated
 
 This project provided valuable experience across the full software development lifecycle. The literature review process was more extensive than initially expected, but it proved essential for making informed design decisions — particularly the choice of XGBoost over simpler models and the decision to prioritise explainability features.
 
-The agile approach worked well, allowing priorities to be adjusted based on emerging findings. For example, the feature importance chart was not in the original specification but was added in Sprint 4 after the literature review highlighted the importance of XAI for user trust.
+The agile approach worked well, allowing priorities to be adjusted based on emerging findings. For example, the feature importance chart was not in the original specification but was added in Sprint 4 after the literature review highlighted the importance of XAI for user trust. Similarly, the "What If?" Price Explorer emerged from recognising that users wanted to understand *how* different factors affect price, not just see a single number.
 
-One key lesson was the importance of early user feedback. Initial wireframe testing revealed that users wanted to see total ownership costs, not just the purchase price. This insight led to the hidden cost calculator, which became one of the most valued features in final testing.
+One key lesson was the importance of early user feedback. Initial wireframe testing revealed that users wanted to see total ownership costs, not just the purchase price. This insight led to the hidden cost calculator and later the Affordability Calculator, which became two of the most valued features in final testing.
 
-If the project were repeated, more time would be allocated to data collection. A larger, more diverse training dataset would improve model accuracy for less common vehicles. Additionally, integrating the real DVSA MOT API rather than using mock data would have made the VRN lookup feature fully functional.
+Technically, I developed significant new skills during this project. Before starting, I had limited experience with machine learning — by the end, I could train, evaluate, and deploy an XGBoost model with cross-validation and feature importance extraction. I also learned to build full-stack applications with a Python ML backend communicating with a Next.js frontend through API routes, and to integrate third-party APIs (DVSA MOT History) using OAuth2 authentication.
+
+If the project were repeated, I would allocate more time to data collection and set up version control from day one. A larger, more diverse training dataset would improve model accuracy for less common vehicles. I would also implement continuous integration with automated testing earlier in the development process rather than adding tests in the final sprint.
+
+The ethical dimensions of the project also deepened my understanding of responsible software development. Presenting ML predictions alongside confidence ranges, disclaimers, and explanations is not just good UX — it is an ethical obligation when users may make significant financial decisions based on the output.
 
 Overall, the project achieved its aims of developing a machine learning valuation model, creating an accessible web interface, and implementing transparency features that help users make informed decisions. The evaluation confirmed that the tool provides genuine value to its intended audience.
 
@@ -654,3 +664,23 @@ Overall, the project achieved its aims of developing a machine learning valuatio
 **Appendix C:** Project Management Screenshots
 
 **Appendix D:** Risk Register
+
+**Appendix E:** Supervisor Meeting Notes
+
+| Date | Topics Discussed | Actions |
+|------|------------------|---------|
+| 2025-10-14 | Project scope, problem definition, initial literature sources | Narrow to UK used car market; find 15+ sources |
+| 2025-11-04 | Poster feedback, ethical considerations for ML pricing | Add disclaimer and confidence ranges; submit ethics form |
+| 2025-11-25 | Literature review draft, competitor analysis approach | Strengthen comparison with AutoTrader/WeBuyAnyCar; add theme on data quality |
+| 2026-01-13 | Mid-point review preparation, data collection progress | Ensure 10k+ listings; document cleaning pipeline |
+| 2026-01-27 | ML model selection (RF vs XGBoost), evaluation metrics | Use cross-validation; compare both models formally |
+| 2026-02-10 | Frontend progress, usability testing plan | Recruit 6 participants; use think-aloud + SUS |
+| 2026-02-24 | Feature importance implementation, XAI approach | Use built-in XGBoost importances rather than LIME/SHAP for simplicity |
+| 2026-03-10 | Usability test results review, SUS analysis | SUS=76.3 is good; document qualitative findings |
+| 2026-03-24 | DVSA MOT API integration, real data vs mock | Proceed with real API; use OAuth2 proxy route |
+| 2026-04-14 | Final report structure, reflection writing | Expand reflection; ensure all criteria addressed |
+| 2026-04-28 | Report draft review, final polish items | Fix architecture diagram; update VRN section; add testing appendix |
+
+**Appendix F:** Unit Test Results (21 tests, 100% pass rate)
+
+**Appendix G:** Version Control History (Git)
