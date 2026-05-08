@@ -1,0 +1,17 @@
+{
+  "model": "XGBoost Insurance Group Predictor",
+  "r2_score": 0.9786,
+  "mae": 1.22,
+  "cv_r2_mean": 0.8182,
+  "cv_r2_std": 0.1258,
+  "training_samples": 17000,
+  "features": [
+    "make",
+    "engine_size",
+    "fuel_type",
+    "body_type",
+    "value",
+    "age",
+    "driver_age"
+  ]
+}

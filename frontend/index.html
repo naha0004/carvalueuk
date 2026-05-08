@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarValue UK — Used Car Price Checker</title>
+  <meta name="description" content="Free UK used car price checker. Get an estimated fair market value based on real listing data.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-orb"></div>
+    <h1>Know What Your<br><span>Car Is Worth</span></h1>
+    <p>Built for first-time buyers and anyone who doesn't want to overpay. Check any used car's value, spot red flags, and understand the real costs — all in one place, completely free.</p>
+  </section>
+
+  <!-- Valuator Form -->
+  <section class="section section-white" id="valuator">
+    <div class="container">
+      <h2 class="section-title">Get Your Valuation</h2>
+      <p class="section-subtitle">Fill in the details below</p>
+
+      <div class="card" style="max-width:700px;margin:0 auto">
+          <!-- VRN Lookup -->
+          <div style="background:#f9f9f9;border:1px solid #ddd;padding:12px;margin-bottom:20px;border-radius:4px">
+            <label class="form-label">Registration Lookup</label>
+            <div style="display:flex;gap:8px">
+              <input type="text" id="vrn" class="form-input" placeholder="e.g. AB12 CDE" style="text-transform:uppercase">
+              <button class="btn btn-primary btn-sm" id="vrn-btn" type="button">Look Up</button>
+            </div>
+            <p id="vrn-status" class="text-xs mt-8"></p>
+          </div>
+
+          <form id="val-form">
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="make">Make</label>
+                <select id="make" class="form-select" required>
+                  <option value="">Select make</option>
+                  <option>Audi</option><option>BMW</option><option>Citroen</option><option>Fiat</option>
+                  <option>Ford</option><option>Honda</option><option>Hyundai</option><option>Jaguar</option>
+                  <option>Kia</option><option>Land Rover</option><option>Lexus</option><option>Mazda</option>
+                  <option>Mercedes-Benz</option><option>MG</option><option>Mini</option><option>Mitsubishi</option>
+                  <option>Nissan</option><option>Peugeot</option><option>Porsche</option><option>Renault</option>
+                  <option>SEAT</option><option>Skoda</option><option>Suzuki</option><option>Tesla</option>
+                  <option>Toyota</option><option>Vauxhall</option><option>Volkswagen</option><option>Volvo</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="model">Model</label>
+                <input type="text" id="model" class="form-input" placeholder="e.g. Golf" required>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="year">Year</label>
+                <select id="year" class="form-select" required>
+                  <option value="">Select year</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="mileage">Mileage</label>
+                <input type="number" id="mileage" class="form-input" placeholder="e.g. 45000" min="0" max="300000" required>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="fuel_type">Fuel Type</label>
+                <select id="fuel_type" class="form-select">
+                  <option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="transmission">Transmission</label>
+                <select id="transmission" class="form-select">
+                  <option value="" disabled selected>Select</option>
+                  <option>Manual</option><option>Automatic</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="body_type">Body Type</label>
+                <select id="body_type" class="form-select">
+                  <option value="" disabled selected>Select</option>
+                  <option>Hatchback</option><option>Saloon</option><option>Estate</option>
+                  <option>SUV</option><option>Coupe</option><option>Convertible</option><option>MPV</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="engine_size">Engine Size (L)</label>
+                <input type="number" id="engine_size" class="form-input" placeholder="e.g. 1.6" step="0.1" min="0" max="6.0">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="previous_owners">Previous Owners</label>
+                <input type="number" id="previous_owners" class="form-input" min="0" max="20" placeholder="e.g. 2" value="1">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="mot_months">MOT Remaining (months)</label>
+                <select id="mot_months" class="form-select">
+                  <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+                  <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                  <option value="6" selected>6</option><option value="7">7</option><option value="8">8</option>
+                  <option value="9">9</option><option value="10">10</option><option value="11">11</option>
+                  <option value="12">12</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                <input type="checkbox" id="service_history">
+                <span class="form-label" style="margin:0">Full service history</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="asking_price">Asking Price (optional, £)</label>
+              <input type="number" id="asking_price" class="form-input" placeholder="e.g. 12000" min="0">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" id="submit-btn">
+              Get Valuation
+            </button>
+          </form>
+        </div>
+
+      <!-- Results (full width below form) -->
+      <div id="results-panel" style="margin-top:24px">
+        <div class="card" style="text-align:center;padding:60px 24px">
+          <h3 style="font-size:22px;font-weight:700;color:#0F172A;margin-bottom:8px">No valuation yet</h3>
+          <p class="text-sm text-muted">Fill in the form and click Get Valuation to see results here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <script src="/js/app.js"></script>
+  <script src="/js/valuator.js"></script>
+  <script>initPage("valuator");</script>
+</body>
+</html>
